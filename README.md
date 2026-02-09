@@ -1,2 +1,3 @@
-# interactive-birthday-cake-cut-section-with-celebration-effects-and-surprise-reve
-Exported from Caffeine project: Interactive birthday cake cut section with celebration effects and surprise reveal
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

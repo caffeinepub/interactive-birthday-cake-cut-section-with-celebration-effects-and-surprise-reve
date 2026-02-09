@@ -1,0 +1,147 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Birthday site enhancements: background music, envelope reveal, photo memories, heartfelt note, and cake-slice hidden message",
+  "requirements": [
+    {
+      "id": "REQ-8",
+      "summary": "Add user-initiated, looping background music with play/pause and volume (autoplay-policy compliant) plus graceful fallback if audio fails.",
+      "acceptanceCriteria": [
+        "A visible music control (play/pause) is available on the page without needing to cut the cake first.",
+        "Music does not attempt to autoplay on initial page load; it only starts after a user gesture (click/tap).",
+        "Music playback loops smoothly when it reaches the end.",
+        "A volume control is available (or a clear mute/unmute toggle specifically for background music).",
+        "If the audio asset is missing or fails to play, the UI shows a non-disruptive fallback state and the rest of the page remains fully usable."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BackgroundMusicControls.tsx",
+          "operation": "create",
+          "description": "Create a dedicated background music control component (play/pause + volume/mute) that starts playback only after user interaction, loops playback, and shows a non-blocking error/fallback UI when the audio asset cannot be loaded/played."
+        },
+        {
+          "path": "frontend/public/assets/audio/background-music.mp3",
+          "operation": "create",
+          "description": "Add the local static background music audio asset used by the background music controls (ensure it is referenced as a public static asset and suitable for soft looping)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the BackgroundMusicControls component into the main page layout so controls are always visible before the cake is cut (Verify the component's usage instructions before implementing)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add a single cohesive heartfelt handwritten-style paragraph in English, styled warmly and responsively.",
+      "acceptanceCriteria": [
+        "A prominently placed paragraph is displayed on the page with a clearly handwritten-style typography treatment (handwritten font or a close handwritten aesthetic).",
+        "User-facing text is in English and reads as a single cohesive heartfelt paragraph about friendship, memories, gratitude, and appreciation for Vaishnavi.",
+        "The paragraph remains readable on mobile (no horizontal scrolling, appropriate line height, responsive sizing)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/HeartfeltNote.tsx",
+          "operation": "create",
+          "description": "Create a HeartfeltNote component containing one cohesive English paragraph addressed to Vaishnavi about friendship, shared memories, gratitude, and appreciation; style it with a warm handwritten aesthetic and responsive typography."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Add a handwritten-style web font (e.g., a cursive/handwritten family) to support the HeartfeltNote typography while keeping the rest of the site unchanged."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme to include a dedicated handwritten font family utility used by HeartfeltNote (keep existing theme intact)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Place HeartfeltNote into the existing single-page layout in a prominent, readable section (no new routes) (Verify the component's usage instructions before implementing)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Implement a sealed interactive envelope that smoothly opens/closes to reveal a personal message, with mobile and accessibility support.",
+      "acceptanceCriteria": [
+        "The envelope renders in a sealed/closed state by default and clearly looks clickable/tappable.",
+        "On click/tap, the envelope plays a smooth open animation and reveals the personal message content.",
+        "The envelope can be toggled open/closed (or reopened) without breaking layout or causing jarring jumps.",
+        "The interaction works on mobile with an accessible tap target and appropriate ARIA labels for the open/close action."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/EnvelopeReveal.tsx",
+          "operation": "create",
+          "description": "Create an interactive EnvelopeReveal component that renders sealed by default, toggles open/closed on click/tap, animates a cutout-style flap opening, reveals a personal message, and includes appropriate ARIA labels and tap-target sizing."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add any required global animation/keyframes or utility classes for the envelope open/close animation (scoped and non-regressive to existing animations)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire EnvelopeReveal into the existing single-page layout (no new routes) so it is discoverable and usable on mobile (Verify the component's usage instructions before implementing)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Add a responsive photo memories section using static assets with collage/slider/polaroid styling and placeholder handling.",
+      "acceptanceCriteria": [
+        "A dedicated photo memories section is visible on the page and displays multiple images in a cohesive collage/slider/polaroid-style design.",
+        "The layout is responsive and usable on small screens (images scale correctly; no overflow).",
+        "Images load from static assets (no backend dependency).",
+        "If some images are not available, placeholders are shown without breaking the section layout."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/memory-1.dim_900x900.png",
+          "operation": "create",
+          "description": "Add generated static asset: frontend/public/assets/generated/memory-1.dim_900x900.png (polaroid-style warm memory placeholder)."
+        },
+        {
+          "path": "frontend/public/assets/generated/memory-2.dim_900x900.png",
+          "operation": "create",
+          "description": "Add generated static asset: frontend/public/assets/generated/memory-2.dim_900x900.png (polaroid-style warm memory placeholder)."
+        },
+        {
+          "path": "frontend/public/assets/generated/memory-3.dim_900x900.png",
+          "operation": "create",
+          "description": "Add generated static asset: frontend/public/assets/generated/memory-3.dim_900x900.png (polaroid-style warm memory placeholder)."
+        },
+        {
+          "path": "frontend/src/components/PhotoMemoriesSection.tsx",
+          "operation": "create",
+          "description": "Create a PhotoMemoriesSection that renders a mobile-friendly polaroid/collage or slider-like layout using the static generated images, and includes resilient placeholder rendering if any image fails to load."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire PhotoMemoriesSection into the existing single-page layout under the cake experience (no new routes) (Verify the component's usage instructions before implementing)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Enhance the cake cut interaction to reveal the exact hidden message as part of the slice-cut experience without regressing existing behavior.",
+      "acceptanceCriteria": [
+        "After the slice is cut, the hidden message appears in a way that reads as being revealed from the slice (e.g., text overlay near/on the separated slice or an ‘inside the slice’ reveal card tied to the slice).",
+        "The message text matches exactly: “Happy Birthday, Vaishnavi 🎂💖 This is just a small piece of how special you are to me.”",
+        "The reveal animation is smooth and does not interfere with existing confetti/sparkle effects or the existing birthday headline/message already shown after the cut.",
+        "The hidden message remains readable on mobile (no clipping/overlap)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BirthdayCakeSection.tsx",
+          "operation": "modify",
+          "description": "Update the existing slice-cut flow to reveal an additional hidden message tied visually to the separated slice after cutting, using a smooth, non-jarring animation while preserving all existing behaviors (slice cut interaction, celebration overlay, celebration sound toggle, post-cut headline/message, and surprise reveal). The message must match exactly: “Happy Birthday, Vaishnavi 🎂💖 This is just a small piece of how special you are to me.”"
+        }
+      ]
+    }
+  ]
+}

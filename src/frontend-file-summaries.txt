@@ -1,0 +1,16 @@
+{
+  "frontend/src/App.tsx": "Main application component that orchestrates the birthday website layout with background music controls, heartfelt note, envelope reveal, cake section, photo memories, and footer.",
+  "frontend/src/components/BirthdayCakeSection.tsx": "Enhanced interactive birthday cake component with slice-cutting animation, celebration effects, sound toggle, and a hidden message that appears from the cut slice with the exact text requested.",
+  "frontend/src/components/CelebrationOverlay.tsx": "Canvas-based celebration effect component that renders animated confetti, hearts, and sparkles with physics simulation and automatic cleanup.",
+  "frontend/src/components/SurpriseRevealCard.tsx": "Surprise reveal card component displaying a placeholder image and warm birthday messages with decorative animated elements.",
+  "frontend/src/hooks/useCelebrationEffect.ts": "Custom hook managing celebration effect state with automatic 4-second duration and cleanup.",
+  "frontend/src/utils/playCelebrationSound.ts": "Web Audio API utility function that generates a cheerful melodic celebration sound using oscillators.",
+  "frontend/src/index.css": "Global styles with OKLCH color system, pastel theme, gradient backgrounds, handwritten font support, and custom animations for fade-in and slide-in effects.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with handwritten font family (Dancing Script), pastel color tokens, custom animations, and design system utilities.",
+  "frontend/src/hooks/useQueries.ts": "Empty placeholder file as no backend queries are required for this client-side interactive section.",
+  "frontend/src/components/BackgroundMusicControls.tsx": "Background music player component with play/pause, volume control, mute toggle, user-initiated playback, looping, and graceful error handling for missing audio assets.",
+  "frontend/src/components/HeartfeltNote.tsx": "Heartfelt paragraph component displaying a warm, personal message to Vaishnavi in handwritten-style typography with decorative hearts and gradient styling.",
+  "frontend/src/components/EnvelopeReveal.tsx": "Interactive sealed envelope component that opens smoothly on click to reveal a personal birthday message with animations, decorative seal, and mobile-friendly tap targets.",
+  "frontend/src/components/PhotoMemoriesSection.tsx": "Photo memories section displaying polaroid-style images in a responsive grid with hover effects, loading states, and fallback handling for missing images.",
+  "frontend/index.html": "HTML entry point with Dancing Script handwritten font loaded from Google Fonts and updated title for the birthday website."
+}

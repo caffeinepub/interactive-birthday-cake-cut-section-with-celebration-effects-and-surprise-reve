@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Heartfelt, mobile-friendly interactive birthday website for Vaishnavi featuring a centered cute pastel cake with glowing candles and a cuttable slice that triggers celebration effects and reveals a hidden in-slice message, plus optional background music, a handwritten-style heartfelt paragraph, an interactive opening envelope for a personal note/surprise, and a photo memories section (collage/slider/polaroids).",
+  "architectural_notes": [
+    "Design interaction to be mobile-first (tap targets, responsive layout, smooth animations).",
+    "Support optional audio playback (respect autoplay restrictions; user-initiated playback only).",
+    "Ensure background music is user-initiated with clear playback controls (play/pause/volume) and graceful fallback if audio cannot play.",
+    "Support responsive photo gallery layout (collage/slider/polaroids) optimized for mobile performance and touch gestures."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Polaroid-style warm memory photo placeholder with soft pastel tones and subtle film grain (memory-1.dim_900x900.png)\n- Polaroid-style warm memory photo placeholder with soft pastel tones and subtle film grain (memory-2.dim_900x900.png)\n- Polaroid-style warm memory photo placeholder with soft pastel tones and subtle film grain (memory-3.dim_900x900.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-mobile-friendly-interactive-birthday-section-centered-on-the-page-that-visually-features-a-cute-aesthetic-birthday-cake-with-soft-pastel-colors-gentle-lighting-candles-on-top-and-one-clearly-visible-cake-slice-that-looks-ready-to-be-cut",
+      "title": "Create a mobile-friendly interactive birthday section centered on the page that visually features a cute, aesthetic birthday cake with soft pastel colors, gentle lighting, candles on top, and one clearly visible cake slice that looks ready to be cut.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-click-tap-interaction-on-the-cake-slice-that-smoothly-animates-a-cut-action-by-separating-the-slice-slightly-from-the-cake-while-keeping-the-overall-cake-stable-in-the-layout",
+      "title": "Implement click/tap interaction on the cake slice that smoothly animates a “cut” action by separating the slice slightly from the cake while keeping the overall cake stable in the layout.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-when-the-slice-is-cut-trigger-a-joyful-celebration-effect-confetti-sparkles-and-or-floating-hearts-that-plays-briefly-and-does-not-degrade-performance-on-mobile-devices",
+      "title": "When the slice is cut, trigger a joyful celebration effect (confetti, sparkles, and/or floating hearts) that plays briefly and does not degrade performance on mobile devices.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-optional-soft-celebration-sound-that-plays-when-the-cake-is-cut-with-a-clear-on-off-control-and-behavior-compatible-with-browser-autoplay-policies",
+      "title": "Add an optional soft celebration sound that plays when the cake is cut, with a clear on/off control and behavior compatible with browser autoplay policies.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-after-the-cake-is-cut-display-the-exact-warm-birthday-message-happy-birthday-vaishnavi-may-your-life-be-filled-with-sweetness-laughter-and-unforgettable-moments-with-an-emotionally-warm-presentation-and-smooth-entrance",
+      "title": "After the cake is cut, display the exact warm birthday message: “Happy Birthday, Vaishnavi! 🎂✨ May your life be filled with sweetness, laughter, and unforgettable moments,” with an emotionally warm presentation and smooth entrance.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-optionally-reveal-a-hidden-surprise-after-the-cut-either-a-photo-reveal-area-or-a-short-note-card-with-a-gentle-animation-include-a-sensible-default-surprise-note-if-no-user-provided-photo-is-available",
+      "title": "Optionally reveal a hidden surprise after the cut (either a photo reveal area or a short note card) with a gentle animation; include a sensible default surprise note if no user-provided photo is available.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-visual-theme-for-the-section-colors-typography-spacing-and-micro-interactions-that-feels-cute-pastel-emotionally-warm-and-fun-keep-styling-consistent-across-the-cake-message-controls-and-surprise-reveal",
+      "title": "Apply a coherent visual theme for the section (colors, typography, spacing, and micro-interactions) that feels cute, pastel, emotionally warm, and fun; keep styling consistent across the cake, message, controls, and surprise reveal.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-dedicated-background-music-feature-that-can-be-started-by-the-user-autoplay-policy-compliant-and-plays-a-soft-looping-background-song-with-a-clear-play-pause-control-and-volume-control",
+      "title": "Add a dedicated background music feature that can be started by the user (autoplay-policy compliant) and plays a soft looping background song with a clear play/pause control and volume control.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-heartfelt-beautifully-written-paragraph-from-the-sender-about-friendship-shared-memories-gratitude-and-how-important-vaishnavi-is-displayed-in-an-elegant-handwritten-style-font-and-styled-to-feel-emotionally-warm",
+      "title": "Add a heartfelt, beautifully written paragraph (from the sender) about friendship, shared memories, gratitude, and how important Vaishnavi is, displayed in an elegant handwritten-style font and styled to feel emotionally warm.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-interactive-envelope-element-that-appears-sealed-initially-and-opens-smoothly-on-click-tap-cutout-style-opening-animation-to-reveal-a-personal-message-wishes-hidden-surprise-note",
+      "title": "Implement an interactive envelope element that appears sealed initially and opens smoothly on click/tap (cutout-style opening animation) to reveal a personal message/wishes/hidden surprise note.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-photo-memories-section-featuring-pictures-together-presented-as-a-mobile-friendly-collage-slider-or-polaroid-style-layout-to-highlight-best-memories",
+      "title": "Add a photo memories section featuring pictures together, presented as a mobile-friendly collage, slider, or polaroid-style layout to highlight best memories.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-cake-interaction-so-that-when-the-slice-is-cut-a-hidden-message-appears-as-part-of-the-cut-slice-experience-saying-exactly-happy-birthday-vaishnavi-this-is-just-a-small-piece-of-how-special-you-are-to-me",
+      "title": "Update the cake interaction so that when the slice is cut, a hidden message appears as part of the cut slice experience saying exactly: “Happy Birthday, Vaishnavi 🎂💖 This is just a small piece of how special you are to me.”",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create centered cute pastel birthday cake UI with gentle lighting, candles, and a clearly visible slice ready to cut",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Animate cake-slice cut interaction on click/tap (slice separates smoothly) and ensure mobile-friendly smooth UX",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add celebration effects on cut (confetti/sparkles/floating hearts) with optional soft celebration sound",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "After cut, display personalized message: “Happy Birthday, Vaishnavi! 🎂✨ May your life be filled with sweetness, laughter, and unforgettable moments,”",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Optionally reveal a hidden surprise after cut (photo or short note)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Add soft background song dedicated to Vaishnavi with a user-controlled play button (gentle start; autoplay-policy compliant)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add a beautifully written special paragraph from the sender (friendship/memories/gratitude) displayed in an elegant handwritten-style font",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Include an interactive sealed envelope element that opens smoothly on click/tap to reveal a personal message/wishes/hidden surprise note",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Add a photo memories section using collage/slider/polaroid-style layout to showcase pictures together (mobile-friendly)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Enhance cake presentation: softly glowing candles and reveal a hidden message inside the cut slice: “Happy Birthday, Vaishnavi 🎂💖 This is just a small piece of how special you are to me.”",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Interactive birthday cake cut section with celebration effects and surprise reveal",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

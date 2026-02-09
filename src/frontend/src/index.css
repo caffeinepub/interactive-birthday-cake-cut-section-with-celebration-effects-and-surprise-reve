@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 1rem;
+        
+        /* Pastel color palette */
+        --background: 0.98 0.02 320;
+        --foreground: 0.25 0.02 320;
+        --card: 1 0 0;
+        --card-foreground: 0.25 0.02 320;
+        --popover: 1 0 0;
+        --popover-foreground: 0.25 0.02 320;
+        --primary: 0.70 0.18 340;
+        --primary-foreground: 1 0 0;
+        --secondary: 0.88 0.08 280;
+        --secondary-foreground: 0.25 0.02 280;
+        --muted: 0.95 0.04 320;
+        --muted-foreground: 0.55 0.04 320;
+        --accent: 0.85 0.12 350;
+        --accent-foreground: 0.25 0.02 350;
+        --destructive: 0.60 0.22 20;
+        --destructive-foreground: 1 0 0;
+        --border: 0.90 0.04 320;
+        --input: 0.90 0.04 320;
+        --ring: 0.70 0.18 340;
+        --chart-1: 0.70 0.18 340;
+        --chart-2: 0.68 0.16 280;
+        --chart-3: 0.72 0.14 60;
+        --chart-4: 0.65 0.20 180;
+        --chart-5: 0.75 0.16 120;
+    }
+
+    .dark {
+        --background: 0.15 0.02 320;
+        --foreground: 0.95 0.02 320;
+        --card: 0.20 0.02 320;
+        --card-foreground: 0.95 0.02 320;
+        --popover: 0.18 0.02 320;
+        --popover-foreground: 0.95 0.02 320;
+        --primary: 0.75 0.18 340;
+        --primary-foreground: 0.15 0.02 340;
+        --secondary: 0.25 0.04 280;
+        --secondary-foreground: 0.95 0.02 280;
+        --muted: 0.25 0.04 320;
+        --muted-foreground: 0.65 0.04 320;
+        --accent: 0.35 0.08 350;
+        --accent-foreground: 0.95 0.02 350;
+        --destructive: 0.65 0.22 20;
+        --destructive-foreground: 0.95 0 0;
+        --border: 0.30 0.04 320;
+        --input: 0.30 0.04 320;
+        --ring: 0.70 0.18 340;
+        --chart-1: 0.70 0.18 340;
+        --chart-2: 0.68 0.16 280;
+        --chart-3: 0.72 0.14 60;
+        --chart-4: 0.65 0.20 180;
+        --chart-5: 0.75 0.16 120;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 dark:from-gray-900 dark:via-purple-950 dark:to-pink-950;
+        @apply text-foreground;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    }
+}
+
+@layer utilities {
+    .animate-in {
+        animation: fadeIn 0.5s ease-out;
+    }
+    
+    .fade-in {
+        animation: fadeIn 0.5s ease-out;
+    }
+    
+    .slide-in-from-bottom-4 {
+        animation: slideInFromBottom 0.5s ease-out;
+    }
+    
+    .slide-in-from-bottom-8 {
+        animation: slideInFromBottom 0.8s ease-out;
+    }
+
+    .slide-in-from-left-2 {
+        animation: slideInFromLeft 0.3s ease-out;
+    }
+
+    .slide-in-from-right-8 {
+        animation: slideInFromRight 0.8s ease-out;
+    }
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+    
+    @keyframes slideInFromBottom {
+        from {
+            opacity: 0;
+            transform: translateY(2rem);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes slideInFromLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-1rem);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes slideInFromRight {
+        from {
+            opacity: 0;
+            transform: translateX(2rem);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .delay-150 {
+        animation-delay: 150ms;
+    }
+
+    .delay-300 {
+        animation-delay: 300ms;
+    }
+
+    .delay-500 {
+        animation-delay: 500ms;
+    }
+}

@@ -1,0 +1,131 @@
+{
+  "kind": "build_request",
+  "title": "Add background music, envelope reveal, photo memories, and heartfelt note to the birthday site",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-8",
+      "text": "Add a dedicated background music feature that can be started by the user (autoplay-policy compliant) and plays a soft looping background song with a clear play/pause control and volume control.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "The website should include a soft background song dedicated to her from my side that starts gently or can be played with a button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A visible music control (play/pause) is available on the page without needing to cut the cake first.",
+        "Music does not attempt to autoplay on initial page load; it only starts after a user gesture (click/tap).",
+        "Music playback loops smoothly when it reaches the end.",
+        "A volume control is available (or a clear mute/unmute toggle specifically for background music).",
+        "If the audio asset is missing or fails to play, the UI shows a non-disruptive fallback state and the rest of the page remains fully usable."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add a heartfelt, beautifully written paragraph (from the sender) about friendship, shared memories, gratitude, and how important Vaishnavi is, displayed in an elegant handwritten-style font and styled to feel emotionally warm.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Add a beautifully written special paragraph from my side, expressing our friendship, shared memories, gratitude, and how important she is in my life, displayed in an elegant handwritten-style font."
+        ]
+      },
+      "acceptanceCriteria": [
+        "A prominently placed paragraph is displayed on the page with a clearly handwritten-style typography treatment (handwritten font or a close handwritten aesthetic).",
+        "User-facing text is in English and reads as a single cohesive heartfelt paragraph about friendship, memories, gratitude, and appreciation for Vaishnavi.",
+        "The paragraph remains readable on mobile (no horizontal scrolling, appropriate line height, responsive sizing)."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Implement an interactive envelope element that appears sealed initially and opens smoothly on click/tap (cutout-style opening animation) to reveal a personal message/wishes/hidden surprise note.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Include an interactive envelope element on the page that looks sealed at first, and when clicked, opens smoothly like a cutout to reveal my personal message, wishes, or a hidden surprise note."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The envelope renders in a sealed/closed state by default and clearly looks clickable/tappable.",
+        "On click/tap, the envelope plays a smooth open animation and reveals the personal message content.",
+        "The envelope can be toggled open/closed (or reopened) without breaking layout or causing jarring jumps.",
+        "The interaction works on mobile with an accessible tap target and appropriate ARIA labels for the open/close action."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Add a photo memories section featuring pictures together, presented as a mobile-friendly collage, slider, or polaroid-style layout to highlight best memories.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Add a photo section featuring our pictures together, shown as a collage, slider, or polaroid-style layout to highlight our best memories."
+        ]
+      },
+      "acceptanceCriteria": [
+        "A dedicated photo memories section is visible on the page and displays multiple images in a cohesive collage/slider/polaroid-style design.",
+        "The layout is responsive and usable on small screens (images scale correctly; no overflow).",
+        "Images load from static assets (no backend dependency).",
+        "If some images are not available, placeholders are shown without breaking the section layout."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Update the cake interaction so that when the slice is cut, a hidden message appears as part of the cut slice experience saying exactly: “Happy Birthday, Vaishnavi 🎂💖 This is just a small piece of how special you are to me.”",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "and a special hidden message written inside the cake slice should appear saying, “Happy Birthday, Vaishnavi 🎂💖 This is just a small piece of how special you are to me.”"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After the slice is cut, the hidden message appears in a way that reads as being revealed from the slice (e.g., text overlay near/on the separated slice or an ‘inside the slice’ reveal card tied to the slice).",
+        "The message text matches exactly: “Happy Birthday, Vaishnavi 🎂💖 This is just a small piece of how special you are to me.”",
+        "The reveal animation is smooth and does not interfere with existing confetti/sparkle effects or the existing birthday headline/message already shown after the cut.",
+        "The hidden message remains readable on mobile (no clipping/overlap)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not remove or regress the existing cake slice cut interaction, celebration overlay, celebration sound toggle, post-cut birthday message, or surprise reveal behavior already implemented in frontend/src/components/BirthdayCakeSection.tsx.",
+    "Keep all audio playback behavior compliant with browser autoplay restrictions (background music must be user-initiated).",
+    "Do not modify any files under frontend/src/components/ui or any immutable paths listed in SYSTEM_CONTEXT.",
+    "Do not introduce additional backend services; backend/main.mo should remain unchanged unless a new, explicitly required backend feature is introduced."
+  ],
+  "nonGoals": [
+    "Implementing user uploads for photos (use static assets/placeholders instead).",
+    "Adding third-party music streaming integrations (use local static audio asset playback only).",
+    "Changing Internet Identity or adding new authentication flows."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Polaroid-style warm memory photo placeholder with soft pastel tones and subtle film grain (memory-1.dim_900x900.png)",
+      "Polaroid-style warm memory photo placeholder with soft pastel tones and subtle film grain (memory-2.dim_900x900.png)",
+      "Polaroid-style warm memory photo placeholder with soft pastel tones and subtle film grain (memory-3.dim_900x900.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}
